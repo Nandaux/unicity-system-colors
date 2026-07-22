@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Colors vs. Brand Colors</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1a1a24;
+  --muted: #5b5b6b;
+  --line: #e6e6ee;
+  --card: #ffffff;
+  --bg: #f6f6fa;
+  /* Unicity brand palette */
+  --accent: #0F192F;       /* Vital Navy — primary brand */
+  --core-navy: #0D1D44;
+  --active-blue: #3779BE;
+  --coral: #F27161;        /* Vital Coral — promos, prices */
+  --pomegranate: #881C1B;
+  --rose: #E9AB9F;
+  --cream: #F9F7F4;
+  /* Semantic / system colors */
+  --success: #1f9d55;
+  --success-bg: #e8f6ee;
+  --error: #d64545;
+  --error-bg: #fbeaea;
+  --warning: #E3B10A;      /* yellow — caution / warning */
+  --warning-bg: #fdf5cf;
+  --warning-ink: #8a6a00;
+  --info: #2a6bd4;
+  --info-bg: #e9f0fb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 72px; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .12em; font-size: 12px;
+  font-weight: 700; color: var(--accent); margin: 0 0 10px;
+}
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+.lede { font-size: 17px; color: var(--muted); margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 40px 0 14px; letter-spacing: -0.01em; }
+p { margin: 0 0 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px 24px; margin: 16px 0;
+  box-shadow: 0 1px 2px rgba(20,20,40,.04);
+}
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.job-brand { color: var(--accent); }
+.job-system { color: var(--success); }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.sw { flex: 1 1 110px; border-radius: 10px; padding: 12px; color: #fff; font-size: 12px; font-weight: 600; min-width: 100px; }
+.sw small { display: block; font-weight: 500; opacity: .9; margin-top: 3px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; font-weight: 600; margin: 4px 6px 4px 0;
+}
+.pill.ok { background: var(--success-bg); color: var(--success); }
+.pill.err { background: var(--error-bg); color: var(--error); }
+.pill.warn { background: var(--warning-bg); color: var(--warning-ink); }
+.pill.info { background: var(--info-bg); color: var(--info); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+/* demo form */
+.field { margin-bottom: 14px; }
+.field label { display:block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.input { display:flex; align-items:center; justify-content: space-between;
+  border: 2px solid var(--success); border-radius: 10px; padding: 10px 12px; background:#fff; }
+.input.bad { border-color: var(--accent); }
+.input .val { color: var(--muted); font-size: 14px; }
+.msg { font-size: 13px; margin-top: 6px; font-weight: 600; }
+.msg.ok { color: var(--success); }
+.msg.confusing { color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 4px; }
+th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.co { font-weight: 700; white-space: nowrap; }
+.chip { display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:middle; margin-right:6px; }
+.guard { display:flex; gap:12px; align-items:flex-start; margin: 10px 0; }
+.guard .n { flex:0 0 26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+.footnote { font-size: 12px; color: var(--muted); margin-top: 28px; border-top: 1px solid var(--line); padding-top: 16px; }
+.footnote a { color: var(--accent); }
+.callout { border-left: 4px solid var(--success); background: var(--success-bg);
+  border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 16px 0; }
+.callout.navy { border-left-color: var(--active-blue); background: #eaf1fa; }
+mark.hl { background: #fff2b8; color: inherit; padding: 2px 5px; border-radius: 4px;
+  font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pointer { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 0;
+  font-size: 14px; font-weight: 700; color: #c9432f;
+  background: #fdece8; border-radius: 8px; padding: 8px 14px; }
+.pointer .arrow { font-size: 18px; line-height: 1; animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">UI/UX Design Rationale</p>
+  <h1>System colors vs. brand colors: why status green and yellow belong in the UI</h1>
+  <p class="lede">A short case for using semantic system colors — like green for success — even when they aren't in the brand palette.</p>
+
+  <div class="callout">
+    <strong>The short version:</strong> Brand colors express <em>who we are</em>. System colors communicate <em>what just happened</em>. They do different jobs, and every major design system keeps them separate. A confirmation reading green isn't a brand decision — it's a usability convention users already expect. The guideline's "no greens, no yellows" rule governs the <strong>brand system</strong>: logo, editorial, packaging, marketing. Status colors aren't competing there — <u>they're system tokens that appear only in feedback moments.</u>
+  </div>
+
+  <h2>Two different jobs</h2>
+  <div class="two">
+    <div class="card">
+      <span class="tag job-brand">Brand colors (Unicity)</span>
+      <p style="margin-top:8px">Carry identity and emotion. Used on marketing, logo, hero moments, key surfaces. Chosen for recognition and differentiation.</p>
+      <div class="swatches">
+        <div class="sw" style="background:var(--accent)">Vital Navy<small>#0F192F</small></div>
+        <div class="sw" style="background:var(--active-blue)">Active Blue<small>#3779BE</small></div>
+        <div class="sw" style="background:var(--coral)">Vital Coral<small>#F27161</small></div>
+        <div class="sw" style="background:var(--pomegranate)">Pomegranate<small>#881C1B</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag job-system">System / semantic colors</span>
+      <p style="margin-top:8px">Carry <em>meaning</em>. Signal success, error, warning, or info. Industry standard, grounded in research and human recognition — not chosen for brand fit.</p>
+      <div class="swatches">
+        <div class="sw" style="background:var(--success)">Success<small>green</small></div>
+        <div class="sw" style="background:var(--error)">Error<small>red</small></div>
+        <div class="sw" style="background:var(--warning);color:#3a2a00">Warning<small style="opacity:.85">yellow</small></div>
+        <div class="sw" style="background:var(--info)">Info<small>blue</small></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Why green specifically</h2>
+  <p>Users arrive with decades of learned expectation: green means go, safe, confirmed. Red means stop, error, danger. This mapping is nearly universal across software, traffic, and physical products. When we replace status green with an on-brand color, we override an instinct — the user has to <em>read and interpret</em> instead of <em>recognize</em>. That's slower and more error-prone, which is exactly what a confirmation state should avoid.</p>
+
+  <div class="card">
+    <div class="field">
+      <label>Email address — validated correctly</label>
+      <div class="input">
+        <span class="val">nanda@unicity.com</span>
+        <span class="pill ok"><span class="dot"></span>Verified</span>
+      </div>
+      <div class="msg ok">✓ Recognized instantly as success</div>
+    </div>
+    <div class="field">
+      <label>Same state, forced into Vital Coral</label>
+      <div class="input" style="border-color:var(--coral)">
+        <span class="val">nanda@unicity.com</span>
+        <span class="pill" style="background:#fde7e3;color:#c9432f"><span class="dot"></span>Verified</span>
+      </div>
+      <div class="msg" style="color:#c9432f">? Coral is Unicity's promo / attention color — it reads as "highlight," not "success"</div>
+    </div>
+  </div>
+
+  <p><mark class="hl">So then why not use Active Blue for verification instead of green?</mark> Two problems. First, blue has its own trouble as a status color (see the next section). Second, and more important: <strong>consistency</strong>. If verification is sometimes blue and sometimes green, users lose the one reliable cue for "this succeeded" — the meaning isn't standardized, so it stops working as a signal. A verification color only earns its meaning by being the <em>same color every time</em>. One dedicated success color always beats two competing ones.</p>
+  <p class="pointer"><span class="arrow">↓</span> See below why Unicity shouldn't use blue for verification</p>
+
+  <h2>On using Active Blue instead of green</h2>
+  <p>Active Blue is the brand's hardest-working UI color — the guideline already assigns it to links, in-product CTAs, and data viz. That's the catch: a status color only works by <strong>contrast</strong>. It has to stand apart from the surrounding interface for the eye to register "this is feedback." If blue is already everywhere as the interactive/accent color, using it <em>again</em> for verification collapses two meanings — "this is clickable" and "this succeeded" — into one signal. The verification state stops standing out, so it stops reading as a status at all.</p>
+  <p>Green earns its meaning precisely because it's held in reserve. It's the one color on the screen that <em>only</em> shows up when something is confirmed — so users read it instantly, without thinking.</p>
+  <div class="card">
+    <div class="two" style="gap:14px">
+      <div>
+        <div class="msg" style="color:var(--muted);font-weight:600;margin-top:0">Blue does double duty → signal gets diluted</div>
+        <div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;background:#fff">
+          <span class="pill info" style="background:var(--info-bg);color:var(--info)">Learn more</span>
+          <span class="pill info" style="background:var(--info-bg);color:var(--info)">Add to cart</span>
+          <span class="pill info" style="background:var(--info-bg);color:var(--info)"><span class="dot"></span>Verified</span>
+          <div class="msg" style="color:#c9432f">Which one is the status? Hard to tell — it blends in.</div>
+        </div>
+      </div>
+      <div>
+        <div class="msg" style="color:var(--muted);font-weight:600;margin-top:0">Green reserved for status → reads instantly</div>
+        <div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;background:#fff">
+          <span class="pill info" style="background:var(--info-bg);color:var(--info)">Learn more</span>
+          <span class="pill info" style="background:var(--info-bg);color:var(--info)">Add to cart</span>
+          <span class="pill ok"><span class="dot"></span>Verified</span>
+          <div class="msg ok">The status pops the moment it appears.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Why yellow, and not coral</h2>
+  <p>The guideline also rules out <strong>yellow</strong> — right alongside green. And just like green, that's exactly what makes yellow available as a system color: it isn't a Unicity brand color, so using it for warnings doesn't compete with the brand palette at all.</p>
+  <p>Choosing yellow for warnings also keeps the roles clean. Coral is Unicity's <strong>positive / attention</strong> signal — the color that says "look here, good news": promotions, coupons, price highlights, accents. If warnings were orange, they'd crowd coral's warm space and blur that positive meaning. Pushing the warning all the way to <strong>yellow</strong> puts real distance between the two, so coral stays purely positive and yellow owns caution. No overlap, no mixed messages — and yellow is the long-established caution color users already read instinctively (think signage and traffic).</p>
+  <div class="card">
+    <div class="field">
+      <label style="margin-bottom:10px">Each color, one job</label>
+      <div style="display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--line)">
+        <div style="flex:1;background:var(--coral);color:#3a1410;padding:12px;font-size:12px;font-weight:700">Coral<small style="display:block;font-weight:500;margin-top:3px">Promos / coupons / accents</small></div>
+        <div style="flex:1;background:var(--warning);color:#3a2a00;padding:12px;font-size:12px;font-weight:700">Yellow<small style="display:block;font-weight:500;margin-top:3px">Caution / warning</small></div>
+        <div style="flex:1;background:var(--success);color:#fff;padding:12px;font-size:12px;font-weight:700">Green<small style="display:block;font-weight:500;margin-top:3px">Success / confirmed</small></div>
+      </div>
+      <div class="msg" style="color:var(--muted);font-weight:500">Yellow sits far enough from coral that the two never blur — coral stays positive, yellow warns, green confirms.</div>
+    </div>
+  </div>
+
+  <h2>Every major design system does this</h2>
+  <p>These aren't fringe cases — they're the reference standards our industry designs against. Each one defines a status/semantic palette that is deliberately separate from brand color.</p>
+  <div class="card" style="padding:6px 8px">
+    <table>
+      <thead><tr><th>Company / system</th><th>How they handle it</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="co"><span class="chip" style="background:var(--success)"></span>Apple (HIG)</td>
+          <td>Ships a named <strong>systemGreen</strong> specifically for success states and positive actions — confirmations and success indicators — defined by <em>purpose</em>, not by brand appearance.</td>
+        </tr>
+        <tr>
+          <td class="co"><span class="chip" style="background:var(--success)"></span>Google (Material)</td>
+          <td>Keeps brand roles separate from status; teams add a dedicated <strong>success (green)</strong> token that stays visually distinct from brand color so its "confirmed" meaning isn't diluted.</td>
+        </tr>
+        <tr>
+          <td class="co"><span class="chip" style="background:var(--success)"></span>IBM (Carbon)</td>
+          <td>Its status palette uses <strong>green for "normal / success"</strong> — and IBM explicitly notes some status colors are <em>not part of the IBM brand palette</em>.</td>
+        </tr>
+        <tr>
+          <td class="co"><span class="chip" style="background:var(--success)"></span>Shopify (Polaris)</td>
+          <td><strong>Green = success</strong> — confirming an action completed, or a positive status that needs no further action from the user. A semantic token, independent of brand.</td>
+        </tr>
+        <tr>
+          <td class="co"><span class="chip" style="background:var(--success)"></span>Atlassian / Microsoft</td>
+          <td>Both maintain a separate semantic feedback palette with a dedicated <strong>success green</strong> alongside brand color, for exactly this reason.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Applied to Unicity</h2>
+  <div class="callout navy">
+  <p style="margin-bottom:0">The guideline states "no yellows, oranges, greens, or purples in the system" — and that's fine, because a success green and a warning yellow aren't brand colors. The guideline is governing the <strong>brand system</strong>: logo, editorial, packaging, marketing surfaces. Status colors aren't competing there. They're <strong>system tokens</strong> that only appear in feedback moments — validation, confirmation, "action taken," warnings, positive status — inside the product's functional layer. Adding them doesn't touch the brand palette or break the "no greens / no yellows" rule for brand surfaces; they fill a gap the brand palette was never meant to cover. Coral stays doing its job (promos, coupons, prices, accents); green confirms and yellow warns — the jobs coral can't.</p>
+  </div>
+
+  <h2>Guardrails to keep it disciplined</h2>
+  <p>To address the reasonable concern about colors drifting outside the guideline, we scope it tightly:</p>
+  <div class="card">
+    <div class="guard"><div class="n">1</div><div><strong>Restricted use.</strong> The semantic green and yellow appear only in status/feedback UI — never in headers, marketing, illustration, or brand hero moments.</div></div>
+    <div class="guard"><div class="n">2</div><div><strong>Named as a system token.</strong> Documented as <code>color/success</code> (green) and <code>color/warning</code> (yellow) in the UI kit, clearly separated from brand tokens so they're never mistaken for a brand color.</div></div>
+    <div class="guard"><div class="n">3</div><div><strong>One controlled value each.</strong> A single, accessible green and a single, accessible yellow (both meeting WCAG contrast) — not an open license to introduce arbitrary greens or yellows.</div></div>
+    <div class="guard"><div class="n">4</div><div><strong>Consistent partners.</strong> Green and yellow sit alongside the same disciplined red and blue set so the whole feedback system reads coherently.</div></div>
+  </div>
+
+  <p class="footnote">
+    Sources:
+    <a href="https://developers.apple.com/design/human-interface-guidelines/foundations/color/">Apple Human Interface Guidelines — Color</a> ·
+    <a href="https://m3.material.io/styles/color/advanced/define-new-colors">Material Design 3 — Advanced color</a> ·
+    <a href="https://carbondesignsystem.com/patterns/status-indicator-pattern/">IBM Carbon — Status indicator pattern</a> ·
+    <a href="https://polaris-react.shopify.com/design/colors">Shopify Polaris — Color</a> ·
+    <a href="https://www.uxpin.com/studio/blog/color-consistency-design-systems/">UXPin — Color consistency in design systems</a> ·
+    Unicity Brand Guidelines 2026 (core palette, p.6–7).<br>
+    Brand swatches are Unicity's actual palette. Semantic red / yellow / green / blue are proposed system values (illustrative), to be finalized to accessible, WCAG-compliant tokens.
+  </p>
+</div>
+</body>
+</html>
